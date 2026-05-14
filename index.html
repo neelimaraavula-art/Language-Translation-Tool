@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Translator</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    text-align:center;
+}
+
+input,select,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+#result{
+    margin-top:20px;
+    font-size:20px;
+    color:blue;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Language Translator</h2>
+
+<input type="text" id="text" placeholder="Enter text">
+
+<select id="language">
+<option value="telugu">Telugu</option>
+<option value="hindi">Hindi</option>
+</select>
+
+<button onclick="translateText()">Translate</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function translateText(){
+
+let text=document.getElementById("text").value.toLowerCase();
+
+let language=document.getElementById("language").value;
+
+let result="";
+
+if(language=="telugu"){
+
+    if(text=="hello"){
+        result="హలో";
+    }
+    else if(text=="how are you"){
+        result="మీరు ఎలా ఉన్నారు";
+    }
+    else if(text=="good morning"){
+        result="శుభోదయం";
+    }
+    else{
+        result="Translation not available";
+    }
+}
+
+if(language=="hindi"){
+
+    if(text=="hello"){
+        result="नमस्ते";
+    }
+    else if(text=="how are you"){
+        result="आप कैसे हैं";
+    }
+    else{
+        result="Translation not available";
+    }
+}
+
+document.getElementById("result").innerHTML=result;
+
+}
+
+</script>
+
+</body>
+</html>
